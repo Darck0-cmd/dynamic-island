@@ -113,7 +113,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
     <p class="lead" style="margin-top:16px">Une petite pilule affiche l'heure, ta musique, tes notifications et ton temps de jeu. Passe la souris dessus et elle s'ouvre : volume, raccourcis, ChatGPT, iPhone, Steam, Logitech et plein d'autres outils.</p>
     <div class="cta">
      <a class="btn" id="dl" aria-disabled="true" role="link" tabindex="0">Téléchargement bientôt en ligne</a>
-     <span class="small">Gratuit · sans compte · 410 Ko</span>
+     <span class="small">Gratuit · sans compte · 1,4 Mo · version 1.1</span>
     </div>
    </div>
    <div>
@@ -165,12 +165,12 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 <section class="band" id="installer">
  <div class="wrap">
   <h2>Installer en une minute</h2>
-  <p class="lead">Rien à installer vraiment : c'est un dossier avec le programme dedans.</p>
+  <p class="lead">Une installation comme les autres applis, pour toi seulement, sans droits administrateur. L'île ne s'affiche jamais dans la barre des tâches.</p>
   <div class="steps">
-   <div class="step"><h3>Télécharge et décompresse</h3><p>Clic droit sur <b>DynamicIsland.zip</b> puis « Extraire tout ». Mets le dossier où tu veux, par exemple dans Documents.</p></div>
-   <div class="step"><h3>Lance DynamicIsland.exe</h3><p>Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même » : le programme n'est pas signé.</p></div>
+   <div class="step"><h3>Télécharge l'installeur</h3><p>Ouvre <b>Installer-Dynamic-Island.exe</b>. Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même » : le programme n'est pas signé.</p></div>
+   <div class="step"><h3>Clique sur Installer</h3><p>Choisis si tu veux une icône sur le bureau et l'île au démarrage de Windows. Elle arrive aussi dans le menu Démarrer.</p></div>
    <div class="step"><h3>Ouvre l'île</h3><p>Passe la souris sur la pilule en haut de l'écran, ou appuie sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd>. Clic droit dessus pour les réglages.</p></div>
-   <div class="step"><h3>Lance-la avec Windows</h3><p>Dans les réglages, page Général, coche le démarrage avec Windows. Pour la désinstaller : décoche-le, quitte l'île, supprime le dossier.</p></div>
+   <div class="step"><h3>Mettre à jour ou désinstaller</h3><p>Pour une nouvelle version, relance l'installeur : tes réglages restent. Pour l'enlever : Paramètres de Windows, Applications, Dynamic Island, Désinstaller.</p></div>
   </div>
  </div>
 </section>
@@ -182,11 +182,11 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   <div class="two">
    <div class="box"><h3>Options qui modifient Windows</h3><ul>
     <li><b>Windows suit le thème de l'île</b> : passe Windows en mode clair ou sombre.</li>
-    <li><b>Notifications seulement en haut</b> : coupe les bannières en bas à droite. Elles reviennent quand tu éteins l'option ou quittes l'île avec son bouton.</li>
+    <li><b>Notifications seulement en haut</b> : coupe les bannières en bas à droite. Elles reviennent quand tu éteins l'option, quittes l'île ou la désinstalles.</li>
     <li><b>« Salut ChatGPT »</b> : le micro écoute en continu cette phrase. La reconnaissance se fait sur le PC, rien n'est enregistré ni envoyé.</li>
    </ul></div>
    <div class="box"><h3>Ce qui reste sur ton PC</h3><ul>
-    <li>Tes réglages et ton temps de jeu sont deux fichiers à côté du programme.</li>
+    <li>Tes réglages et ton temps de jeu sont deux fichiers dans le dossier de l'île. À la désinstallation, tu choisis de les garder ou non.</li>
     <li>Le presse-papiers est oublié à la fermeture.</li>
     <li>Vont sur Internet : la ville pour la météo (Open-Meteo), le titre et l'artiste pour trouver les pochettes de l'iPhone (Apple), et ChatGPT quand tu l'ouvres.</li>
     <li>L'île ne touche pas aux jeux : elle regarde seulement quel programme est ouvert, et lit les temps notés par Steam.</li>
@@ -216,7 +216,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 
 <script>
 {
-const DL = "https://github.com/Darck0-cmd/dynamic-island/releases/latest/download/DynamicIsland.zip"; // lien GitHub du fichier DynamicIsland.zip
+const DL = "https://github.com/Darck0-cmd/dynamic-island/releases/latest/download/Installer-Dynamic-Island.exe"; // lien GitHub de l'installeur (toujours la dernière release)
 const cards = [
  ["Au repos", [["Heure, date et météo","de ta ville"],["Point orange","quand une appli utilise le micro, et bouton pour le couper"],["Une île par écran","ou seulement sur l'écran principal"]]],
  ["Musique", [["Titre, pochette et boutons","pour Spotify, Apple Music, YouTube et les autres"],["Couleur de l'île","prise sur la pochette"],["Barre de volume","et molette de la souris sur l'île"]]],
