@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dynamic Island pour Windows</title>
-<meta name="claude:search" content="Page de présentation et de téléchargement d'une île dynamique pour Windows : une pilule en haut de l'écran qui affiche l'heure, la musique, les notifications, le temps de jeu et ChatGPT. On y voit une démo animée de l'île, la liste des fonctions, l'installation pas à pas et ce que le programme change sur le PC. Ressemble à la page d'accueil d'une petite appli gratuite.">
+<meta name="claude:search" content="Page de présentation et de téléchargement d'une île dynamique pour Windows : une pilule en haut de l'écran qui affiche l'heure, la musique, les notifications, le temps de jeu et ChatGPT, avec un Centre de contrôle façon iPhone et un style Liquid Glass. On y voit une démo animée de l'île, les nouveautés de la version 1.2, la liste des fonctions, l'installation pas à pas et ce que le programme change sur le PC. Ressemble à la page d'accueil d'une petite appli gratuite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
@@ -38,8 +38,8 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 
 .screen{position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid #2b4a73;box-shadow:0 30px 60px -20px #000c;
  background:radial-gradient(120% 90% at 70% 110%,#ff9a5a 0%,#c4577a 34%,#4b3b8f 62%,#162a52 100%)}
-.hills{position:absolute;inset:auto 0 0 0;height:42%}
-.isl{position:absolute;left:50%;top:4%;transform-origin:50% 0;background:#12161ecc;backdrop-filter:blur(14px);border:1px solid #ffffff2e;color:#fff;
+.hills{position:absolute;inset:auto 0 0 0;width:100%;height:42%}
+.isl{position:absolute;left:50%;top:4%;transform-origin:50% 0;background:linear-gradient(160deg,#ffffff38,#ffffff10 45%,#ffffff1c);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid #ffffff5c;box-shadow:inset 0 1px 0 #ffffff70,0 10px 30px -10px #0008;color:#fff;
  border-radius:22px;transition:width .45s cubic-bezier(.3,1.35,.5,1),height .45s cubic-bezier(.3,1.35,.5,1);overflow:hidden;font-size:13px}
 .isl .in{position:absolute;inset:0;padding:0 14px;display:flex;align-items:center;gap:9px;opacity:0;transition:opacity .25s;white-space:nowrap}
 .isl .in.on{opacity:1}
@@ -57,9 +57,23 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .icons{display:flex;gap:6px}.icons span{width:26px;height:26px;border-radius:50%;background:#ffffff1a}
 .chat{flex:1;border-radius:9px;background:#0d0f14;display:grid;place-items:center;color:#c9d3e0;text-align:center;padding:8px}
 .orb{width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9aa8ff 60%,#6b78ff);margin:0 auto 6px}
+.cc{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:34px;gap:7px}
+.cc .w{grid-column:span 2;border-radius:17px;background:#ffffff22;border:1px solid #ffffff33;display:flex;align-items:center;gap:7px;padding:0 9px;font-size:11px;font-weight:600}
+.cc .w i{width:20px;height:20px;border-radius:50%;background:#3d7bf0;flex:none}
+.cc .v{grid-row:span 2;border-radius:16px;background:#ffffff22;border:1px solid #ffffff33;position:relative;overflow:hidden}
+.cc .v b{position:absolute;inset:auto 0 0 0;background:#fffffff0;transition:height .6s}
+.cc .c{display:grid;place-items:center}.cc .c i{width:26px;height:26px;border-radius:50%;background:#ffffff26;border:1px solid #ffffff33}.cc .c i.on{background:#3d7bf0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#06213a}
+
+/* Nouveautés */
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin-top:24px}
+.new{border-radius:16px;padding:18px;background:linear-gradient(160deg,#1b3354,#122238);border:1px solid #2f5585}
+.new h3{display:flex;align-items:center;gap:10px}
+.new h3 span{font-size:22px}
+.new p{color:var(--soft);margin:0}
+.tag{display:inline-block;font:600 12px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--hot);margin-bottom:8px}
 
 /* Fonctions */
 .feat{background:var(--deep)}
@@ -102,6 +116,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
  <div class="wrap">
   <nav aria-label="Sections">
    <b>Dynamic Island pour Windows</b>
+   <a href="#nouveau">Nouveau</a>
    <a href="#fonctions">Fonctions</a>
    <a href="#installer">Installer</a>
    <a href="#change">Ce qui change</a>
@@ -110,10 +125,10 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   <div class="top">
    <div>
     <h1>L'île de l'iPhone, en haut de ton écran Windows</h1>
-    <p class="lead" style="margin-top:16px">Une petite pilule affiche l'heure, ta musique, tes notifications et ton temps de jeu. Passe la souris dessus et elle s'ouvre : volume, raccourcis, ChatGPT, iPhone, Steam, Logitech et plein d'autres outils.</p>
+    <p class="lead" style="margin-top:16px">Une petite pilule en Liquid Glass affiche l'heure, ta musique, tes notifications et ton temps de jeu. Passe la souris dessus et elle s'ouvre sur un Centre de contrôle façon iPhone : Wi-Fi, Bluetooth, volume, luminosité, ChatGPT, mode jeu et toutes tes applis.</p>
     <div class="cta">
      <a class="btn" id="dl" aria-disabled="true" role="link" tabindex="0">Téléchargement bientôt en ligne</a>
-     <span class="small">Gratuit · sans compte · 480 Ko · version 1.1</span>
+     <span class="small">Gratuit · sans compte · 523 Ko · version 1.2 · mises à jour automatiques</span>
     </div>
    </div>
    <div>
@@ -134,6 +149,15 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
        <div class="row"><span class="s">🔊</span><span class="bar"><b style="width:70%"></b></span></div>
        <div class="icons"><span></span><span></span><span></span><span></span><span></span><span></span></div>
       </div>
+      <div class="in big" data-v="centre">
+       <div class="row"><span class="t" style="font-size:18px">14:32</span><span class="s">Mardi 15 décembre</span></div>
+       <div class="cc">
+        <div class="w"><i></i>Wi-Fi</div><div class="w"><i></i>Bluetooth</div>
+        <div class="v"><b id="lum" style="height:70%"></b></div><div class="v"><b id="vol" style="height:45%"></b></div>
+        <div class="w"><i></i>Mode sombre</div>
+        <div class="c"><i class="on"></i></div><div class="c"><i></i></div>
+       </div>
+      </div>
       <div class="in big" data-v="chatgpt">
        <div class="row"><span class="t">ChatGPT</span><span style="margin-left:auto" class="s">Écrire · ✕</span></div>
        <div class="chat"><div><div class="orb"></div>« Salut ChatGPT » : il t'écoute</div></div>
@@ -145,6 +169,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
      <button class="chip" data-c="musique">Musique</button>
      <button class="chip" data-c="jeu">Temps de jeu</button>
      <button class="chip" data-c="notif">Notification</button>
+     <button class="chip" data-c="centre">Centre de contrôle</button>
      <button class="chip" data-c="ouverte">Ouverte</button>
      <button class="chip" data-c="chatgpt">ChatGPT</button>
     </div>
@@ -154,10 +179,29 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
  </div>
 </header>
 
+<section class="band" id="nouveau">
+ <div class="wrap">
+  <span class="tag">Version 1.2</span>
+  <h2>Quoi de neuf</h2>
+  <p class="lead">La plus grosse mise à jour de l'île. Si tu as déjà la 1.1, installe la 1.2 une fois : les versions suivantes arriveront toutes seules.</p>
+  <div class="news">
+   <div class="new"><h3><span>💧</span>Liquid Glass</h3><p>L'île devient transparente et floutée, avec des reflets et un bord lumineux. Les réglages suivent le même style.</p></div>
+   <div class="new"><h3><span>🎛️</span>Centre de contrôle</h3><p>Wi-Fi, Bluetooth, mode sombre, micro, capture, veille… Tout est dans l'île, et tous les outils y sont rangés.</p></div>
+   <div class="new"><h3><span>🔊</span>Volume façon iPhone</h3><p>Volume et luminosité en grandes barres verticales. Tire-les, ou règle-les à la molette, 1&nbsp;% par cran.</p></div>
+   <div class="new"><h3><span>✋</span>Modifiable à la souris</h3><p>Reste appuyé sur un bouton pour le déplacer, ou glisse-le dans la poubelle rouge pour le retirer.</p></div>
+   <div class="new"><h3><span>🫧</span>Bulles d'applis</h3><p>Range tes applis dans des bulles et renomme-les directement dedans.</p></div>
+   <div class="new"><h3><span>📅</span>Calendrier</h3><p>Ajoute un rendez-vous en une ligne. L'île te prévient 10 minutes avant.</p></div>
+   <div class="new"><h3><span>🎨</span>Thèmes à partager</h3><p>Thèmes tout prêts (Néon, Nuit, Coucher de soleil…), et envoie le tien à un ami en un fichier.</p></div>
+   <div class="new"><h3><span>🌍</span>Français ou anglais</h3><p>Change la langue dans les réglages : toute l'île se traduit tout de suite.</p></div>
+   <div class="new"><h3><span>⬆️</span>Mises à jour automatiques</h3><p>Les nouvelles versions s'installent toutes seules quand tu ne te sers pas de l'île, en gardant tes réglages.</p></div>
+  </div>
+ </div>
+</section>
+
 <section class="band feat" id="fonctions">
  <div class="wrap">
   <h2>Tout ce que fait l'île</h2>
-  <p class="lead">Chaque partie s'allume ou s'éteint dans les réglages (clic droit sur l'île).</p>
+  <p class="lead">Chaque partie s'allume ou s'éteint dans les réglages (clic droit sur l'île, ou le bouton Réglages du Centre de contrôle).</p>
   <div class="grid" id="cards"></div>
  </div>
 </section>
@@ -170,7 +214,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
    <div class="step"><h3>Télécharge l'installeur</h3><p>Ouvre <b>Installer-Dynamic-Island.exe</b>. Si Windows affiche « Windows a protégé votre ordinateur », clique sur « Informations complémentaires » puis « Exécuter quand même » : le programme n'est pas signé.</p></div>
    <div class="step"><h3>Clique sur Installer</h3><p>Choisis si tu veux une icône sur le bureau et l'île au démarrage de Windows. Elle arrive aussi dans le menu Démarrer.</p></div>
    <div class="step"><h3>Ouvre l'île</h3><p>Passe la souris sur la pilule en haut de l'écran, ou appuie sur <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>D</kbd>. Clic droit dessus pour les réglages.</p></div>
-   <div class="step"><h3>Mettre à jour ou désinstaller</h3><p>Pour une nouvelle version, relance l'installeur : tes réglages restent. Pour l'enlever : Paramètres de Windows, Applications, Dynamic Island, Désinstaller.</p></div>
+   <div class="step"><h3>Mises à jour et désinstallation</h3><p>Les nouvelles versions s'installent toutes seules (tu peux l'éteindre dans Réglages › Général). Pour l'enlever : Paramètres de Windows, Applications, Dynamic Island, Désinstaller.</p></div>
   </div>
  </div>
 </section>
@@ -188,7 +232,8 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
    <div class="box"><h3>Ce qui reste sur ton PC</h3><ul>
     <li>Tes réglages et ton temps de jeu sont deux fichiers dans le dossier de l'île. À la désinstallation, tu choisis de les garder ou non.</li>
     <li>Le presse-papiers est oublié à la fermeture.</li>
-    <li>Vont sur Internet : la ville pour la météo (Open-Meteo), le titre et l'artiste pour trouver les pochettes de l'iPhone (Apple), et ChatGPT quand tu l'ouvres.</li>
+    <li>Vont sur Internet : la ville pour la météo (Open-Meteo), le titre et l'artiste pour trouver les pochettes de l'iPhone (Apple), ChatGPT quand tu l'ouvres, et une demande à GitHub de temps en temps pour savoir s'il y a une nouvelle version.</li>
+    <li>Une mise à jour ne vient que de la page GitHub officielle de l'île, et son fichier est vérifié avant d'être installé.</li>
     <li>L'île ne touche pas aux jeux : elle regarde seulement quel programme est ouvert, et lit les temps notés par Steam.</li>
    </ul></div>
   </div>
@@ -204,6 +249,7 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
   <dl>
    <dt>ChatGPT dans l'île</dt><dd>Le composant WebView2 de Microsoft, déjà présent sur Windows 11. Un compte ChatGPT pour garder tes discussions.</dd>
    <dt>« Salut ChatGPT »</dt><dd>Un micro et la reconnaissance vocale française de Windows.</dd>
+   <dt>Mises à jour automatiques</dt><dd>L'île installée avec l'installeur, et une connexion Internet.</dd>
    <dt>iPhone</dt><dd>Bluetooth sur le PC et l'appli Mobile connecté de Microsoft, avec l'iPhone jumelé.</dd>
    <dt>Logitech et fonds d'écran</dt><dd>Logitech G HUB et Wallpaper Engine, si tu les utilises déjà.</dd>
   </dl>
@@ -219,15 +265,16 @@ footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
 const DL = "https://github.com/Darck0-cmd/dynamic-island/releases/latest/download/Installer-Dynamic-Island.exe"; // lien GitHub de l'installeur (toujours la dernière release)
 const cards = [
  ["Au repos", [["Heure, date et météo","de ta ville"],["Point orange","quand une appli utilise le micro, et bouton pour le couper"],["Une île par écran","ou seulement sur l'écran principal"]]],
- ["Musique", [["Titre, pochette et boutons","pour Spotify, Apple Music, YouTube et les autres"],["Couleur de l'île","prise sur la pochette"],["Barre de volume","et molette de la souris sur l'île"]]],
- ["Son", [["Volume de chaque appli","et choix du casque ou des enceintes"],["Bouton de son du clavier","qui peut régler l'appli de ton choix"]]],
+ ["Centre de contrôle", [["Wi-Fi, Bluetooth, mode avion","partage de connexion, mode sombre, éclairage nocturne"],["Volume et luminosité","en barres verticales comme sur iPhone, molette à 1\u00a0% par cran"],["Tes boutons, ton ordre","déplace, ajoute ou retire à la souris"],["Bulles d'applis","tes applis rangées et renommables"]]],
+ ["Musique", [["Titre, pochette et boutons","pour Spotify, Apple Music, YouTube et les autres"],["Couleur de l'île","prise sur la pochette"]]],
+ ["Son", [["Volume de chaque appli","et choix du casque ou des enceintes"],["Bouton de son du clavier","suivi en direct, et qui peut régler l'appli de ton choix"]]],
  ["Notifications", [["Windows et Steam","affichées dans l'île, avec le logo de l'appli"],["Historique","clic pour ouvrir l'appli, croix pour supprimer"]]],
  ["iPhone", [["Musique de l'iPhone","titre, pochette, boutons et volume dans l'île"],["Touches musique du clavier","qui pilotent l'iPhone"],["Son de l'iPhone sur le PC","et ses notifications avec leurs vrais logos"]]],
  ["ChatGPT", [["Dans l'île","écris-lui sans ouvrir de navigateur"],["Mode voix","un bouton, ou dis « Salut ChatGPT »"]]],
  ["Jeu", [["Temps de jeu en direct","à la seconde pendant la partie"],["Historique par jeu","aujourd'hui, 7 jours, 30 jours, total"],["Jeux Steam reconnus tout seuls","avec les heures déjà notées par Steam"],["Mode jeu","lance tes applis, coupe les notifications, rappel de pause"]]],
  ["Matériel", [["Logitech G HUB","batterie, DPI et éclairage"],["État du PC","processeur, mémoire, carte graphique et batteries Bluetooth"],["Fonds Wallpaper Engine","changés depuis l'île"]]],
- ["Petits outils", [["Raccourcis","tes applis, dossiers et sites"],["Minuteur, pense-bête","et presse-papiers des 8 derniers textes"],["Capture, verrouillage","veille et arrêt (2 clics pour éviter les erreurs)"]]],
- ["À ton goût", [["Couleurs, police, taille","arrondi, flou et animations"],["Thème jour et nuit","automatique selon l'heure"],["Style des icônes","couleur, sombre, clair, teinté ou gris"]]]
+ ["Petits outils", [["Raccourcis","tes applis, dossiers et sites"],["Calendrier","rendez-vous, jours fériés et rappel 10 minutes avant"],["Minuteur, pense-bête","et presse-papiers des 8 derniers textes"],["Capture, verrouillage","veille, redémarrage et arrêt (2 clics pour éviter les erreurs)"]]],
+ ["À ton goût", [["Liquid Glass ou couleur pleine","reflets et transparence réglables"],["Thèmes","tout prêts, à enregistrer et à partager avec tes amis"],["Couleurs, police, taille","arrondi, flou et animations"],["Langue","français ou anglais, traduit en direct"]]]
 ];
 const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 document.getElementById("cards").innerHTML = cards.map(([t, l]) =>
@@ -236,7 +283,7 @@ document.getElementById("cards").innerHTML = cards.map(([t, l]) =>
 const dl = document.getElementById("dl");
 if (DL.startsWith("https://")) { dl.href = DL; dl.removeAttribute("aria-disabled"); dl.removeAttribute("role"); dl.textContent = "Télécharger pour Windows"; }
 
-const sizes = { repos:[190,40], musique:[230,40], jeu:[250,40], notif:[270,52], ouverte:[300,176], chatgpt:[260,190] };
+const sizes = { repos:[190,40], musique:[230,40], jeu:[250,40], notif:[270,52], centre:[300,196], ouverte:[300,176], chatgpt:[260,190] };
 const isl = document.getElementById("isl");
 const order = Object.keys(sizes);
 let cur = "repos", auto = true, timer;
@@ -250,8 +297,9 @@ function show(v) {
 }
 document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => { auto = false; clearInterval(timer); show(c.dataset.c); }));
 const ro = new ResizeObserver(() => show(cur)); ro.observe(isl.parentElement);
-show("repos");
+show(sizes[location.hash.slice(1)] ? location.hash.slice(1) : "repos");
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => { if (auto) show(order[(order.indexOf(cur) + 1) % order.length]); }, 2600);
+setInterval(() => { document.getElementById("vol").style.height = (25 + Math.round(Math.random() * 60)) + "%"; }, 1300);
 let sec = 4328;
 setInterval(() => { sec++; document.getElementById("clock").textContent = Math.floor(sec/3600) + ":" + String(Math.floor(sec/60)%60).padStart(2,"0") + ":" + String(sec%60).padStart(2,"0"); }, 1000);
 }
